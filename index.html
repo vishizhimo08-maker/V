@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  background: linear-gradient(to bottom right, #ffe6f0, #fff0f5);
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  text-align: center;
+  color: #ff3366;
+  margin: 0;
+  padding: 20px;
+}
+
+.slide {
+  display: none;
+}
+
+.active-slide {
+  display: block;
+}
+
+h1 { font-size: 2.5em; margin-top: 20px; }
+img { width: 80%; max-width: 300px; border-radius: 20px; margin: 15px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+button {
+  background-color: #ff66a3;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover { background-color: #ff3385; transform: scale(1.1); }
+
+.heart { font-size: 40px; animation: pulse 1s infinite; }
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+<body>
+
+<h1>Hi Pookiengu 💕</h1>
+
+<!-- Slide 1 -->
+<div class="slide active-slide">
+  <p>Do you love me? 🥰</p>
+  <button onclick="nextSlide()">Yes ❤️</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+  <p>Do you want to go on a date this weekend? 😘</p>
+  <button onclick="nextSlide()">Yes 😍</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+  <p>Do you want to watch a movie together? 🍿</p>
+  <button onclick="nextSlide()">Yes 😍</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+  <p>Do you want to go on adventures with me? 🌸</p>
+  <button onclick="nextSlide()">Yes 🌟</button>
+</div>
+
+<!-- Final Slide -->
+<div class="slide">
+  <p>Will you be my Valentine? 💌</p>
+  <button onclick="showFinal()">Yes 😍</button>
+</div>
+
+<!-- Final Message -->
+<div class="slide" id="finalMessage">
+  <p>YAY!!! I’m so happy 🥹💖</p>
+  <p><span class="heart">❤️</span> I love you forever <span class="heart">❤️</span></p>
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function nextSlide() {
+  slides[currentSlide].classList.remove("active-slide");
+  currentSlide++;
+  slides[currentSlide].classList.add("active-slide");
+}
+
+function showFinal() {
+  slides[currentSlide].classList.remove("active-slide");
+  document.getElementById("finalMessage").classList.add("active-slide");
+}
+</script>
+
+</body>
+</html>
